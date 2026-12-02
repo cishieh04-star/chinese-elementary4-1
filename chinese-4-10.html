@@ -2037,6 +2037,17 @@ const carpet=`<g class="ms-fly"><path d="M-70,0 q35,-14 70,0 t70,0 l-10,18 q-35,
 const cave=`<rect width="400" height="250" fill="#ffe0b2"/><path d="M0,250 V90 Q200,-10 400,90 V250Z" fill="#8d6e63"/><path d="M120,250 V160 Q200,90 280,160 V250Z" fill="#3e2723"/>${[...Array(8)].map((_,k)=>`<circle cx="${150+(k*13)%100}" cy="${230-(k*7)%30}" r="7" fill="#ffd54f" stroke="#c49000"/>`).join('')}`;
 const lamp=`<path d="M-40,0 q0,-26 40,-26 q30,0 50,-14 l-6,14 q-10,26 -44,26Z" fill="#ffca28" stroke="#c49000" stroke-width="3"/><rect x="-20" y="0" width="40" height="8" rx="3" fill="#c49000"/><path d="M-6,-26 q6,-14 12,0" fill="#ffca28" stroke="#c49000"/>`;
 const genie=`<g class="ms-bob"><path d="M0,0 q-30,-40 0,-80 q30,-20 30,-60" stroke="#4fc3f7" stroke-width="30" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="30" cy="-160" r="22" fill="#4fc3f7"/><circle cx="24" cy="-164" r="3" fill="#000"/><circle cx="38" cy="-164" r="3" fill="#000"/><path d="M24,-150 q8,6 16,0" stroke="#000" fill="none" stroke-width="2"/></g>`;
+const PIC={'幻':G.emo(["#ede7f6", "#b39ddb"],[["🔮", 200, 110, 100, "ms-pulse"], ["✨", 90, 60, 40, "ms-tw"], ["🌈", 310, 60, 50, "ms-tw", 0, 0.6]],"奇幻"),
+ '旋':G.emo(["#ede7f6", "#b39ddb"],[["🎵", 120, 90, 60, "ms-tw"], ["🌀", 200, 120, 90, "ms-spin"], ["🎶", 290, 90, 60, "ms-tw", 0, 0.5]],"旋律、旋轉"),
+ '扁':G.emo(["#e8f5e9", "#c8e6c9"],[["🥞", 200, 110, 100, "ms-bob", "扁扁的煎餅"]],"扁平"),
+ '瞬':G.emo(["#fce4ec", "#f8bbd0"],[["⚡", 200, 100, 100, "ms-tw"], ["👁️", 300, 140, 50, "ms-pulse"]],"一瞬間"),
+ '驗':G.emo(["#ede7f6", "#d1c4e9"],[["🧪", 150, 110, 90, "ms-shake"], ["📝", 280, 120, 70, "ms-bob", "考驗"]],"體驗、考驗"),
+ '盜':G.emo(["#37474f", "#263238"],[["🦹", 190, 110, 100, "ms-goR", "大盜"], ["💰", 310, 140, 50, "ms-bob"]],"大盜"),
+ '邁':G.emo(["#e0f7fa", "#b2ebf2"],[["🚶", 200, 115, 110, "ms-goR"], ["👣", 100, 170, 40, "ms-pulse"]],"邁開大步"),
+ '困':G.emo(["#fff3e0", "#ffe0b2"],[["📦", 200, 120, 110, "ms-shake"], ["😣", 200, 60, 40, "ms-bob"]],"困住"),
+ '搓':G.emo(["#e3f2fd", "#bbdefb"],[["🤲", 200, 110, 110, "ms-shake"]],"搓手"),
+ '榮':G.emo(["#e8f5e9", "#c8e6c9"],[["🏆", 200, 105, 100, "ms-pulse"], ["🎖️", 310, 120, 50, "ms-bob"]],"光榮"),
+ '遍':G.emo(["#fce4ec", "#f8bbd0"],[["🌍", 200, 110, 100, "ms-spin"], ["🎵", 90, 60, 40, "ms-tw"], ["🎶", 310, 60, 40, "ms-tw", 0, 0.5]],"傳遍")};
 return {id:'4-10',
 chapters:[
 {name:'第一章　課文〈奇幻旋律〉',short:'課文',intro:'這是一首童詩，寫的是「一千零一夜」裡三樣神奇寶物：會飛的魔毯、會開門的黃金洞穴、還有住著巨人的神燈！猜猜看，每一段寫的是哪一個？',pages:[
@@ -2056,17 +2067,17 @@ chapters:[
  B.quiz({q:'黃金洞穴會困住哪一種人？',opts:['心起貪念的人','勇敢的人','誠實的人'],a:0,ex:'只怕你心思一轉起貪念，困在我的肚裡面。'}),
 ]},
 {name:'第二章　生字教室',short:'生字',intro:'一起認識這一課的生字！',pages:[
- B.char({c:'幻',z:'ㄏㄨㄢˋ',bu:'幺',n:4,how:'奇幻的幻。',w:['奇幻','夢幻'],s:'奇幻旋律在耳邊。',pic:pal}),
- B.char({c:'旋',z:'ㄒㄩㄢˊ',bu:'方',n:11,how:'旋律的旋。',w:['旋律','旋轉'],s:'奇幻旋律已傳遍。',pic:pal}),
- B.char({c:'扁',z:'ㄅㄧㄢˇ',bu:'戶',n:9,how:'扁平的扁。',w:['扁平'],s:'輕輕薄薄身子扁。',pic:pal+P(200,130,1.3,carpet)}),
- B.char({c:'瞬',z:'ㄕㄨㄣˋ',bu:'目',n:17,how:'瞬間的瞬。',w:['一瞬間'],s:'一瞬間來到天邊。',tip:'瞬是眨眼，所以是目部。',pic:pal+P(200,130,1.3,carpet)}),
- B.char({c:'驗',z:'ㄧㄢˋ',bu:'馬',n:23,how:'體驗的驗。',w:['體驗','考驗'],s:'千山萬水來體驗。',pic:pal+P(200,130,1.3,carpet)}),
- B.char({c:'盜',z:'ㄉㄠˋ',bu:'皿',n:12,how:'大盜的盜。',w:['大盜','強盜'],s:'別讓大盜發現。',pic:cave}),
- B.char({c:'邁',z:'ㄇㄞˋ',bu:'辵',n:17,how:'邁開的邁。',w:['邁開'],s:'邁開大步走向前。',pic:cave+P(200,226,1,ali({pose:'swing'}))}),
- B.char({c:'困',z:'ㄎㄨㄣˋ',bu:'囗',n:7,how:'困住的困。',w:['困住','困難'],s:'困在我的肚裡面。',tip:'困：木被框框圍住，出不去。',pic:cave}),
- B.char({c:'搓',z:'ㄘㄨㄛ',bu:'手',n:13,how:'搓揉的搓。',w:['搓手'],s:'揉揉臉龐搓鼻尖。',pic:pal+P(200,200,1.4,lamp)}),
- B.char({c:'榮',z:'ㄖㄨㄥˊ',bu:'木',n:14,how:'榮華的榮。',w:['榮華富貴','光榮'],s:'榮華富貴為你實現。',pic:pal+P(200,200,1.4,lamp)}),
- B.char({c:'遍',z:'ㄅㄧㄢˋ',bu:'辵',n:13,how:'傳遍的遍。',w:['傳遍','走遍'],s:'奇幻旋律已傳遍。',pic:pal}),
+ B.char({c:'幻',z:'ㄏㄨㄢˋ',bu:'幺',n:4,how:'奇幻的幻。',w:['奇幻','夢幻'],s:'奇幻旋律在耳邊。',pic:PIC['幻']}),
+ B.char({c:'旋',z:'ㄒㄩㄢˊ',bu:'方',n:11,how:'旋律的旋。',w:['旋律','旋轉'],s:'奇幻旋律已傳遍。',pic:PIC['旋']}),
+ B.char({c:'扁',z:'ㄅㄧㄢˇ',bu:'戶',n:9,how:'扁平的扁。',w:['扁平'],s:'輕輕薄薄身子扁。',pic:PIC['扁']}),
+ B.char({c:'瞬',z:'ㄕㄨㄣˋ',bu:'目',n:17,how:'瞬間的瞬。',w:['一瞬間'],s:'一瞬間來到天邊。',tip:'瞬是眨眼，所以是目部。',pic:PIC['瞬']}),
+ B.char({c:'驗',z:'ㄧㄢˋ',bu:'馬',n:23,how:'體驗的驗。',w:['體驗','考驗'],s:'千山萬水來體驗。',pic:PIC['驗']}),
+ B.char({c:'盜',z:'ㄉㄠˋ',bu:'皿',n:12,how:'大盜的盜。',w:['大盜','強盜'],s:'別讓大盜發現。',pic:PIC['盜']}),
+ B.char({c:'邁',z:'ㄇㄞˋ',bu:'辵',n:17,how:'邁開的邁。',w:['邁開'],s:'邁開大步走向前。',pic:PIC['邁']}),
+ B.char({c:'困',z:'ㄎㄨㄣˋ',bu:'囗',n:7,how:'困住的困。',w:['困住','困難'],s:'困在我的肚裡面。',tip:'困：木被框框圍住，出不去。',pic:PIC['困']}),
+ B.char({c:'搓',z:'ㄘㄨㄛ',bu:'手',n:13,how:'搓揉的搓。',w:['搓手'],s:'揉揉臉龐搓鼻尖。',pic:PIC['搓']}),
+ B.char({c:'榮',z:'ㄖㄨㄥˊ',bu:'木',n:14,how:'榮華的榮。',w:['榮華富貴','光榮'],s:'榮華富貴為你實現。',pic:PIC['榮']}),
+ B.char({c:'遍',z:'ㄅㄧㄢˋ',bu:'辵',n:13,how:'傳遍的遍。',w:['傳遍','走遍'],s:'奇幻旋律已傳遍。',pic:PIC['遍']}),
  B.quiz({q:'小挑戰：「扁」家族的字，讀音都有什麼？',big:'篇 編 遍 騙 偏',opts:['ㄧㄢ','ㄚ','ㄨ'],a:0,ex:'篇、編、遍、騙、偏，讀音都有ㄧㄢ。'}),
 ]},
 {name:'第三章　修辭教室：轉化、類疊和摹寫',short:'修辭',intro:'魔毯會說「坐上來吧」，洞穴會「張嘴」！作者讓寶物都活起來了。',pages:[
@@ -2224,8 +2235,13 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+const EMO_SV={'🪵':'<g transform="scale(.012)"><rect x="-40" y="-16" width="80" height="32" rx="14" fill="#8d6e63" stroke="#4e342e" stroke-width="4"/><ellipse cx="38" cy="0" rx="10" ry="16" fill="#d7ccc8" stroke="#4e342e" stroke-width="3"/><circle cx="38" cy="0" r="5" fill="none" stroke="#8d6e63" stroke-width="2"/></g>',
+ '🪨':'<g transform="scale(.012)"><path d="M-40,20 L-34,-8 L-12,-26 L18,-22 L38,-2 L42,20Z" fill="#9e9e9e" stroke="#616161" stroke-width="4"/><path d="M-12,-10 l14,6" stroke="#757575" stroke-width="3"/></g>',
+ '🛖':'<g transform="scale(.012)"><rect x="-32" y="-4" width="64" height="30" fill="#bcaaa4" stroke="#5d4037" stroke-width="3"/><path d="M-44,0 L0,-34 L44,0Z" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><rect x="-9" y="6" width="18" height="20" fill="#5d4037"/></g>',
+ '🪶':'<g transform="scale(.012) rotate(-30)"><path d="M0,-40 Q22,-10 4,30 L-4,30 Q-22,-10 0,-40Z" fill="#90caf9" stroke="#1565c0" stroke-width="3"/><path d="M0,-34 L0,40" stroke="#1565c0" stroke-width="3"/></g>',
+ '🪭':'<g transform="scale(.012)"><path d="M0,28 L-40,-14 A56,56 0 0 1 40,-14Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><path d="M0,28 L-26.0,-17.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L-13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L0.0,-24.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L26.0,-17.0" stroke="#ad1457" stroke-width="2"/><circle cx="0" cy="28" r="4" fill="#6d4c41"/></g>'};
 G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
- return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}"><text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text></g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}">${EMO_SV[e]?EMO_SV[e].replace('scale(.012)','scale('+((sz||60)/80).toFixed(3)+')'):`<text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text>`}</g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;

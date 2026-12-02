@@ -2036,6 +2036,17 @@ const rab=`<g><ellipse cx="0" cy="-30" rx="16" ry="22" fill="#fff" stroke="#999"
 const hall=`<rect width="400" height="250" fill="#4a148c"/>${[60,160,260,340].map((x,k)=>`<rect x="${x}" y="${60+k%2*10}" width="${k==3?24:46}" height="${k==3?40:120}" rx="6" fill="#8d6e63" stroke="#3e2723" stroke-width="3"/>`).join('')}<rect y="200" width="400" height="50" fill="#6a1b9a"/>`;
 const table=`<path d="M-40,-60 h80 M-30,-60 l-10,60 M30,-60 l10,60 M0,-60 v60" stroke="#8d6e63" stroke-width="6"/><rect x="-44" y="-66" width="88" height="10" rx="3" fill="#a1887f"/>`;
 const key=`<g class="ms-tw"><circle r="6" fill="none" stroke="#ffd54f" stroke-width="3"/><path d="M6,0 h18 v6 M18,0 v5" stroke="#ffd54f" stroke-width="3"/></g>`;
+const PIC={'背':G.emo(["#fff3e0", "#ffe0b2"],[["🐰", 160, 115, 100, "ms-hop", "兔子"], ["🦺", 290, 120, 60, "ms-bob", "背心"]],"背心"),
+ '錶':G.emo(["#e3f2fd", "#bbdefb"],[["⌚", 150, 110, 80, "ms-pulse", "手錶"], ["⏱️", 280, 110, 70, "ms-shake", "懷錶"]],"手錶、懷錶"),
+ '掉':G.emo(["#5d4037", "#3e2723"],[["🕳️", 200, 170, 100, ""], ["👧", 200, 70, 60, "ms-fall"]],"掉進兔子洞"),
+ '鎖':G.emo(["#fce4ec", "#f8bbd0"],[["🚪", 160, 115, 100, "ms-bob"], ["🔒", 280, 110, 60, "ms-shake"]],"上鎖"),
+ '鑰':G.emo(["#ede7f6", "#d1c4e9"],[["🗝️", 200, 110, 110, "ms-pulse", "金鑰匙"]],"鑰匙"),
+ '汁':G.emo(["#fffde7", "#fff59d"],[["🧃", 150, 115, 90, "ms-bob"], ["🍊", 280, 120, 60, "ms-hop"]],"果汁"),
+ '迫':G.emo(["#e0f7fa", "#b2ebf2"],[["🏃‍♀️", 200, 115, 110, "ms-goR"], ["❗", 320, 60, 40, "ms-pulse"]],"迫不及待"),
+ '哭':G.emo(["#fff3e0", "#ffe0b2"],[["😭", 200, 110, 110, "ms-shake"], ["💧", 150, 150, 30, "ms-fall"]],"哭泣"),
+ '盒':G.emo(["#e3f2fd", "#bbdefb"],[["🎁", 200, 110, 110, "ms-hop", "盒子"]],"小盒子"),
+ '扇':G.emo(["#e8f5e9", "#c8e6c9"],[["🪭", 200, 110, 110, "ms-sway", "扇子"]],"扇子"),
+ '遲':G.emo(["#fce4ec", "#f8bbd0"],[["⏰", 150, 110, 90, "ms-shake"], ["🐇", 290, 120, 70, "ms-goR"]],"遲到！遲到！")};
 return {id:'4-11',
 chapters:[
 {name:'第一章　課文〈兔子先生等等我〉',short:'課文',intro:'這一課是一個「劇本」！愛麗絲追著一隻拿懷錶的兔子，掉進了奇怪的兔子洞。洞裡的門會說話、桌子會說話，喝了果汁會變小，吃了蛋糕會變大……',pages:[
@@ -2058,17 +2069,17 @@ chapters:[
  B.quiz({q:'三腳桌說「這得靠你自己拿」，是希望愛麗絲怎樣？',opts:['自己想辦法解決','放棄回家','去找兔子'],a:0,ex:'三腳桌希望她自己解決問題。'}),
 ]},
 {name:'第二章　生字教室',short:'生字',intro:'一起認識這一課的生字！',pages:[
- B.char({c:'背',z:'ㄅㄟˋ',bu:'肉',n:9,how:'背心的背。',w:['背心','背影'],s:'穿著鵝黃色背心的兔子。',pic:hall+P(200,226,1.3,rab)}),
- B.char({c:'錶',z:'ㄅㄧㄠˇ',bu:'金',n:16,how:'懷錶的錶。',w:['懷錶','手錶'],s:'手裡拿著懷錶。',pic:hall+P(200,226,1.3,rab)}),
- B.char({c:'掉',z:'ㄉㄧㄠˋ',bu:'手',n:11,how:'掉進的掉。',w:['掉進','掉落'],s:'掉進了深不見底的兔子洞。',pic:`<rect width="400" height="250" fill="#81c784"/><ellipse cx="200" cy="200" rx="70" ry="22" fill="#3e2723"/>`}),
- B.char({c:'鎖',z:'ㄙㄨㄛˇ',bu:'金',n:18,how:'上鎖的鎖。',w:['上鎖','門鎖'],s:'這裡的門都是上鎖的。',pic:hall}),
- B.char({c:'鑰',z:'ㄧㄠˋ',bu:'金',n:25,how:'鑰匙的鑰。',w:['鑰匙'],s:'使用這把金鑰匙。',pic:hall+P(200,128,2,key)}),
- B.char({c:'汁',z:'ㄓ',bu:'水',n:5,how:'果汁的汁。',w:['果汁'],s:'桌上的果汁。',pic:hall+P(200,200,1.2,table)}),
- B.char({c:'迫',z:'ㄆㄛˋ',bu:'辵',n:9,how:'迫不及待的迫。',w:['迫不及待'],s:'她迫不及待的想跨出門。',pic:hall}),
- B.char({c:'哭',z:'ㄎㄨ',bu:'口',n:10,how:'哭泣的哭。',w:['哭泣'],s:'愛麗絲哭了起來。',pic:hall+P(200,226,.6,al({mouth:'sad'}))}),
- B.char({c:'盒',z:'ㄏㄜˊ',bu:'皿',n:11,how:'盒子的盒。',w:['盒子'],s:'桌邊有一個小盒子。',tip:'皿可以裝東西，所以盒、盆、盤都和容器有關。',pic:hall}),
- B.char({c:'扇',z:'ㄕㄢˋ',bu:'戶',n:10,how:'扇子的扇。',w:['扇子'],s:'她撿起掉落的扇子。',pic:hall}),
- B.char({c:'遲',z:'ㄔˊ',bu:'辵',n:16,how:'遲到的遲。',w:['遲到'],s:'遲到！遲到！',pic:hall+`<g class="ms-goR">${P(200,226,1.2,rab)}</g>`}),
+ B.char({c:'背',z:'ㄅㄟˋ',bu:'肉',n:9,how:'背心的背。',w:['背心','背影'],s:'穿著鵝黃色背心的兔子。',pic:PIC['背']}),
+ B.char({c:'錶',z:'ㄅㄧㄠˇ',bu:'金',n:16,how:'懷錶的錶。',w:['懷錶','手錶'],s:'手裡拿著懷錶。',pic:PIC['錶']}),
+ B.char({c:'掉',z:'ㄉㄧㄠˋ',bu:'手',n:11,how:'掉進的掉。',w:['掉進','掉落'],s:'掉進了深不見底的兔子洞。',pic:PIC['掉']}),
+ B.char({c:'鎖',z:'ㄙㄨㄛˇ',bu:'金',n:18,how:'上鎖的鎖。',w:['上鎖','門鎖'],s:'這裡的門都是上鎖的。',pic:PIC['鎖']}),
+ B.char({c:'鑰',z:'ㄧㄠˋ',bu:'金',n:25,how:'鑰匙的鑰。',w:['鑰匙'],s:'使用這把金鑰匙。',pic:PIC['鑰']}),
+ B.char({c:'汁',z:'ㄓ',bu:'水',n:5,how:'果汁的汁。',w:['果汁'],s:'桌上的果汁。',pic:PIC['汁']}),
+ B.char({c:'迫',z:'ㄆㄛˋ',bu:'辵',n:9,how:'迫不及待的迫。',w:['迫不及待'],s:'她迫不及待的想跨出門。',pic:PIC['迫']}),
+ B.char({c:'哭',z:'ㄎㄨ',bu:'口',n:10,how:'哭泣的哭。',w:['哭泣'],s:'愛麗絲哭了起來。',pic:PIC['哭']}),
+ B.char({c:'盒',z:'ㄏㄜˊ',bu:'皿',n:11,how:'盒子的盒。',w:['盒子'],s:'桌邊有一個小盒子。',tip:'皿可以裝東西，所以盒、盆、盤都和容器有關。',pic:PIC['盒']}),
+ B.char({c:'扇',z:'ㄕㄢˋ',bu:'戶',n:10,how:'扇子的扇。',w:['扇子'],s:'她撿起掉落的扇子。',pic:PIC['扇']}),
+ B.char({c:'遲',z:'ㄔˊ',bu:'辵',n:16,how:'遲到的遲。',w:['遲到'],s:'遲到！遲到！',pic:PIC['遲']}),
  B.quiz({q:'小挑戰：「分＋皿」是哪一個字？',big:'分＋皿',opts:['盆','盒','盛'],a:0,ex:'分加上皿，就是花盆的盆。'}),
 ]},
 {name:'第三章　修辭教室：誇飾和更具體的詞',short:'修辭',intro:'愛麗絲一下變小、一下變好大！作者還用了更具體的詞，讓我們看得更清楚。',pages:[
@@ -2226,8 +2237,13 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+const EMO_SV={'🪵':'<g transform="scale(.012)"><rect x="-40" y="-16" width="80" height="32" rx="14" fill="#8d6e63" stroke="#4e342e" stroke-width="4"/><ellipse cx="38" cy="0" rx="10" ry="16" fill="#d7ccc8" stroke="#4e342e" stroke-width="3"/><circle cx="38" cy="0" r="5" fill="none" stroke="#8d6e63" stroke-width="2"/></g>',
+ '🪨':'<g transform="scale(.012)"><path d="M-40,20 L-34,-8 L-12,-26 L18,-22 L38,-2 L42,20Z" fill="#9e9e9e" stroke="#616161" stroke-width="4"/><path d="M-12,-10 l14,6" stroke="#757575" stroke-width="3"/></g>',
+ '🛖':'<g transform="scale(.012)"><rect x="-32" y="-4" width="64" height="30" fill="#bcaaa4" stroke="#5d4037" stroke-width="3"/><path d="M-44,0 L0,-34 L44,0Z" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><rect x="-9" y="6" width="18" height="20" fill="#5d4037"/></g>',
+ '🪶':'<g transform="scale(.012) rotate(-30)"><path d="M0,-40 Q22,-10 4,30 L-4,30 Q-22,-10 0,-40Z" fill="#90caf9" stroke="#1565c0" stroke-width="3"/><path d="M0,-34 L0,40" stroke="#1565c0" stroke-width="3"/></g>',
+ '🪭':'<g transform="scale(.012)"><path d="M0,28 L-40,-14 A56,56 0 0 1 40,-14Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><path d="M0,28 L-26.0,-17.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L-13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L0.0,-24.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L26.0,-17.0" stroke="#ad1457" stroke-width="2"/><circle cx="0" cy="28" r="4" fill="#6d4c41"/></g>'};
 G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
- return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}"><text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text></g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}">${EMO_SV[e]?EMO_SV[e].replace('scale(.012)','scale('+((sz||60)/80).toFixed(3)+')'):`<text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text>`}</g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;
